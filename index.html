@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMW Germany Sales Dashboard 2025</title>
+  <meta name="description" content="Luxury interactive BMW Germany sales dashboard for 2025 portfolio project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+
+    <header class="top-nav glass">
+      <div class="brand-wrap">
+        <img id="brandLogo" alt="BMW logo" class="brand-logo" src="assets/bmw-logo.png" />
+        <div>
+          <div class="eyebrow">Executive Performance Analytics</div>
+          <h1 class="brand-title">BMW Germany Sales Dashboard <span>2025</span></h1>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#models">Models</a>
+        <a href="#geography">Map</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#details">Details</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero-section section full-screen">
+        <div class="hero-grid">
+          <div class="hero-copy glass">
+            <div class="hero-tag">
+              <span class="dot"></span>
+              Interactive luxury dashboard • single-page portfolio build
+            </div>
+            <h2>Turn sales rows into a premium showroom experience.</h2>
+            <p>
+              Explore BMW model performance across Germany, compare regions, and drill into revenue,
+              units, target achievement, and salesperson results — all in one full-screen experience.
+            </p>
+
+            <div class="hero-actions">
+              <button id="scrollToModelsBtn" class="btn btn-primary">Explore Models</button>
+              <button id="resetAllBtnHero" class="btn btn-secondary">Reset Filters</button>
+            </div>
+
+            <div id="heroHighlights" class="hero-highlights"></div>
+          </div>
+
+          <div class="hero-visual glass">
+            <div class="spotlight-header">
+              <div>
+                <div class="eyebrow">Featured model</div>
+                <h3 id="featuredModelTitle">BMW iX</h3>
+              </div>
+              <div class="metric-pill" id="featuredModelCategory">Electric</div>
+            </div>
+            <div class="spotlight-image-wrap">
+              <img id="featuredModelImage" class="spotlight-image" alt="Featured BMW model" />
+              <div class="hero-glow"></div>
+            </div>
+            <div id="featuredStats" class="featured-stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="controls" class="section controls-wrap">
+        <div class="controls-panel glass">
+          <div class="controls-header">
+            <div>
+              <div class="eyebrow">Filters</div>
+              <h3>Precision filtering without clutter</h3>
+            </div>
+            <button id="resetAllBtn" class="btn btn-secondary small">Reset All</button>
+          </div>
+
+          <div class="filters-grid">
+            <label>
+              <span>Month</span>
+              <select id="monthFilter"></select>
+            </label>
+            <label>
+              <span>Region</span>
+              <select id="regionFilter"></select>
+            </label>
+            <label>
+              <span>Branch</span>
+              <select id="branchFilter"></select>
+            </label>
+            <label>
+              <span>Category</span>
+              <select id="categoryFilter"></select>
+            </label>
+            <label>
+              <span>Salesperson</span>
+              <select id="salespersonFilter"></select>
+            </label>
+            <label>
+              <span>Table Search</span>
+              <input id="tableSearchInput" type="text" placeholder="Search model, branch, region..." />
+            </label>
+          </div>
+
+          <div class="filter-status-row">
+            <div id="activeFilters" class="active-filters"></div>
+            <div class="quick-stats">
+              <div><span id="filteredRowsCount">0</span><small>rows</small></div>
+              <div><span id="filteredModelsCount">0</span><small>models</small></div>
+              <div><span id="filteredBranchesCount">0</span><small>branches</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="models" class="section">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">Model Gallery</div>
+            <h3>Interactive BMW model showroom</h3>
+          </div>
+          <p class="section-subtext">
+            Click a model card to filter the entire dashboard. Hover for quick performance context.
+          </p>
+        </div>
+        <div id="modelGallery" class="model-gallery"></div>
+      </section>
+
+      <section id="kpis" class="section">
+        <div class="section-title-row compact">
+          <div>
+            <div class="eyebrow">Overview</div>
+            <h3>Executive KPI snapshot</h3>
+          </div>
+        </div>
+        <div id="kpiGrid" class="kpi-grid"></div>
+      </section>
+
+      <section id="geography" class="section">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">Geographic Sales Performance</div>
+            <h3>Regional map + branch intelligence</h3>
+          </div>
+          <div class="metric-toggle" id="mapMetricToggle">
+            <button class="active" data-metric="revenue">Revenue</button>
+            <button data-metric="units">Units</button>
+            <button data-metric="achievement">Achievement %</button>
+          </div>
+        </div>
+
+        <div class="geo-grid">
+          <div class="glass chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Germany Sales Map</div>
+                <div class="card-subtitle">Click a highlighted region to filter</div>
+              </div>
+              <button id="clearRegionSelectionBtn" class="btn btn-secondary tiny">Clear Region</button>
+            </div>
+            <div id="germanyMapChart" class="chart map-chart"></div>
+            <div id="mapFallbackNote" class="fallback-note hidden"></div>
+          </div>
+
+          <div class="geo-side">
+            <div class="glass side-card">
+              <div class="card-head tight">
+                <div class="card-title">Top Regions</div>
+              </div>
+              <div id="regionLeaderboard" class="leaderboard"></div>
+            </div>
+
+            <div class="glass side-card">
+              <div class="card-head tight">
+                <div class="card-title">Top Branches</div>
+              </div>
+              <div id="branchLeaderboard" class="leaderboard"></div>
+            </div>
+
+            <div class="glass side-card">
+              <div class="card-head tight">
+                <div class="card-title">Automated Insights</div>
+              </div>
+              <ul id="insightsList" class="insights-list"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics" class="section">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">Advanced Analytics</div>
+            <h3>Trends, mix, rankings, and target performance</h3>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="glass chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Monthly Revenue Trend</div>
+                <div class="card-subtitle">Revenue (EUR) by month</div>
+              </div>
+            </div>
+            <div id="monthlyRevenueChart" class="chart"></div>
+          </div>
+
+          <div class="glass chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Monthly Units vs Target</div>
+                <div class="card-subtitle">Actual units compared with target units</div>
+              </div>
+            </div>
+            <div id="monthlyTargetChart" class="chart"></div>
+          </div>
+
+          <div class="glass chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Top Models by Revenue</div>
+                <div class="card-subtitle">Ranked model performance</div>
+              </div>
+            </div>
+            <div id="modelRevenueChart" class="chart"></div>
+          </div>
+
+          <div class="glass chart-card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Category Revenue Mix</div>
+                <div class="card-subtitle">Portfolio balance by category</div>
+              </div>
+            </div>
+            <div id="categoryMixChart" class="chart"></div>
+          </div>
+
+          <div class="glass chart-card wide">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Salesperson Performance</div>
+                <div class="card-subtitle">Revenue and achievement ratio by salesperson</div>
+              </div>
+            </div>
+            <div id="salespersonChart" class="chart"></div>
+          </div>
+
+          <div class="glass chart-card wide">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Model Price vs Volume</div>
+                <div class="card-subtitle">Bubble size represents revenue</div>
+              </div>
+            </div>
+            <div id="priceVolumeChart" class="chart"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="details" class="section">
+        <div class="section-title-row">
+          <div>
+            <div class="eyebrow">Drill-down Table</div>
+            <h3>Detailed records with sorting & pagination</h3>
+          </div>
+          <div class="table-actions">
+            <button id="exportCsvBtn" class="btn btn-primary small">Export Filtered CSV</button>
+          </div>
+        </div>
+
+        <div class="glass table-wrap">
+          <div class="table-meta">
+            <div id="tableMetaText">Showing 0 rows</div>
+            <div class="pagination-controls">
+              <button id="prevPageBtn" class="btn btn-secondary tiny">Prev</button>
+              <span id="pageIndicator">1 / 1</span>
+              <button id="nextPageBtn" class="btn btn-secondary tiny">Next</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table id="detailsTable">
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-line"></div>
+        <div class="footer-content">
+          <img src="assets/bmw-logo.png" alt="BMW logo" class="footer-logo" />
+          <div>
+            <div class="footer-title">BMW Germany Sales Dashboard 2025</div>
+            <div style="margin-top:6px;font-size:12px;color:#9fb1c9;letter-spacing:.04em">Prepared by <strong style="color:#eaf2ff;font-weight:700">Suhail Alshehri</strong></div>
+            <div class="footer-subtitle">Portfolio concept • Luxury interactive analytics • Built as a full-screen single-page experience</div>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/map/js/country/germany.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts-countries-js@1.0.5/echarts-countries-js/Germany.js"></script>
+  <script src="assets/germany-fallback-map.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
